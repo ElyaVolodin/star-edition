@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STAR EDITION 0.7</title>
+<style>
+:root{--bg:#090a10;--panel:#151722;--panel2:#1d2030;--line:#ffffff20;--muted:#9295a5;--pink:#ff3d9a;--pink2:#ff78b9;--cyan:#69bad8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -30%,#302034 0,transparent 55%),var(--bg);color:#f5f4f8;font:13px Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{background:#242737;color:#f5f4f8;border:1px solid var(--line);border-radius:8px;padding:8px 11px;cursor:pointer}button:hover{border-color:var(--pink)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--pink);border-color:var(--pink);font-weight:700}.app{max-width:1600px;margin:auto;padding:12px}.top{height:50px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);margin-bottom:12px}.logo{font-weight:900;letter-spacing:2px}.logo b{color:var(--pink);font-size:23px;margin-right:5px}.muted{color:var(--muted)}.top .muted{font-size:12px}.actions{margin-left:auto;display:flex;gap:6px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:12px}.main{min-width:0}.panel{background:linear-gradient(145deg,#191b27,#12141d);border:1px solid var(--line);border-radius:12px;padding:11px;box-shadow:0 10px 28px #0005}.panelhead{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;letter-spacing:1.2px;margin-bottom:9px}.stagewrap{background:#08090e;border:1px solid var(--line);border-radius:9px;padding:10px}.stage{height:min(43vh,440px);min-height:220px;position:relative;margin:auto;aspect-ratio:16/9;max-width:100%;background:#030408;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:5px}.stage video,.stage img{position:absolute;width:100%;height:100%;object-fit:contain;display:none}.stage .empty{color:#ff72b5;text-align:center;pointer-events:none}.stage .empty strong{display:block;color:white;letter-spacing:2px;margin:9px}.stage .empty small{color:#999;font-size:11px}.stage .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:5%;font-weight:800;font-size:34px;color:white;text-shadow:0 2px 9px #000;white-space:pre-wrap;pointer-events:none}.transport{display:flex;align-items:center;gap:7px;margin-top:9px;flex-wrap:wrap}.time{font:12px ui-monospace,monospace;min-width:100px}.grow{flex:1}.scrub{display:flex;align-items:center;gap:9px;margin-top:9px;padding:8px 10px;border-radius:8px;background:#0b0d14;border:1px solid var(--line)}.scrub input{flex:1;min-width:50px;accent-color:var(--pink)}.scrub span{font:11px ui-monospace,monospace;min-width:44px}.timeline{margin-top:11px}.timelinehead{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:7px}.timelinehead strong{font-size:10px;letter-spacing:1px}.timelineTools{display:flex;gap:5px;align-items:center}.timelineTools button{padding:5px 8px;font-size:11px}.ruler{height:24px;position:relative;margin-left:72px;border-bottom:1px solid var(--line);color:#888;font:9px ui-monospace,monospace}.ruler span{position:absolute;bottom:5px;transform:translateX(-50%)}.tracks{position:relative}.track{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:stretch;margin:7px 0}.tracklabel{display:flex;align-items:center;color:#aeb0bd;font-size:9px;font-weight:800;letter-spacing:.5px}.trackarea{height:47px;position:relative;background:#090b12;border:1px solid var(--line);border-radius:6px;overflow:hidden}.trackarea.drop{border-color:var(--pink);background:#241321}.clip{position:absolute;top:5px;height:35px;border-radius:5px;padding:8px 7px;color:white;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;min-width:4px;border:1px solid #ff9ac8;background:linear-gradient(100deg,#94265c,#e84991)}.clip.audio{background:linear-gradient(100deg,#23546b,#327e9e);border-color:#72bddb}.clip.text{background:linear-gradient(100deg,#59417e,#7957a8);border-color:#b9a1e4}.clip.selected{outline:2px solid white;outline-offset:-2px}.playline{position:absolute;top:0;bottom:0;width:2px;background:#fff;z-index:5;pointer-events:none;box-shadow:0 0 5px #fff}.playline:before{content:"";position:absolute;top:-1px;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--pink)}.keydiamond{position:absolute;top:15px;width:11px;height:11px;background:#ffcae2;border:1px solid #fff;transform:translateX(-50%) rotate(45deg);cursor:pointer;z-index:3}.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}.tool{min-width:75px;padding:7px 9px;font-size:10px;background:#202332}.tool span{display:block;font-size:17px;color:var(--pink2);margin-bottom:3px}.tool.active{border-color:var(--pink);background:#402238}.sidebar{display:flex;flex-direction:column;gap:10px}.mediaList{max-height:230px;overflow:auto}.mediaItem{display:flex;align-items:center;gap:8px;background:#222535;border:1px solid var(--line);padding:7px;border-radius:7px;margin:6px 0;cursor:pointer}.mediaItem.selected{border-color:var(--pink)}.thumb{width:42px;height:32px;object-fit:cover;background:#343746;border-radius:4px;display:grid;place-items:center;color:var(--pink2)}.filename{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hint{font-size:10px;color:#9295a5;line-height:1.5}.inspector{font-size:11px;line-height:1.5}.inspector label{display:block;color:#b9bbc8;margin:10px 0 4px}.inspector input[type=range]{width:100%;accent-color:var(--pink)}.inspector input[type=text],.inspector input[type=number],.inspector textarea,.inspector select{width:100%;background:#090b12;color:white;border:1px solid var(--line);border-radius:6px;padding:7px}.inspector .row{display:flex;gap:6px}.inspector .row>*{flex:1;min-width:0}.status{color:#ff9ac8;font-size:10px;min-height:15px;margin-top:7px}.badge{display:inline-block;background:#402238;color:#ffc3df;border-radius:5px;padding:3px 6px;font-size:9px}.keylist{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.keychip{font-size:10px;padding:5px 7px;background:#3a2337;border-color:#a34a7d}.bottomnote{font-size:9px;color:#777;padding:10px 2px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sidebar .inspectorPanel{grid-column:1/-1}}
+@media(max-width:600px){.app{padding:6px}.top{gap:7px}.top .muted{display:none}.actions button{font-size:10px;padding:7px}.stage{height:31vh;min-height:175px}.sidebar{display:flex}.tool{min-width:58px}.track{grid-template-columns:48px minmax(0,1fr)}.ruler{margin-left:56px}.time{min-width:85px}}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-width: 320px; padding-bottom: env(safe-area-inset-bottom); }
+  .app { width: 100%; max-width: 100%; padding: 7px 7px calc(12px + env(safe-area-inset-bottom)); }
+  .top { position: sticky; top: 0; z-index: 20; height: auto; min-height: 48px; margin: -7px -7px 8px; padding: 7px; background: #0c0d15f2; backdrop-filter: blur(14px); }
+  .logo { font-size: 12px; letter-spacing: 1px; white-space: nowrap; }
+  .logo b { font-size: 20px; }
+  .actions { gap: 4px; }
+  .actions button { padding: 8px 9px; font-size: 11px; min-height: 36px; }
+  #save { font-size: 0; }
+  #save:after { content: 'Сохранить'; font-size: 10px; }
+  .layout { display: flex; flex-direction: column; gap: 8px; }
+  .main { display: flex; flex-direction: column; gap: 8px; }
+  .panel { padding: 9px; border-radius: 10px; }
+  .panelhead { font-size: 9px; margin-bottom: 7px; }
+  .stagewrap { padding: 6px; }
+  .stage { width: 100%; height: auto; min-height: 180px; max-height: 42svh; aspect-ratio: 9 / 16; }
+  .stage .overlay { font-size: clamp(20px, 6vw, 34px); }
+  .transport { gap: 5px; }
+  .transport button { min-height: 38px; padding: 7px 9px; font-size: 11px; }
+  .transport .time { font-size: 10px; min-width: 0; }
+  #ratio { min-height: 36px; max-width: 70px; }
+  .scrub { gap: 6px; padding: 8px; }
+  .scrub span { min-width: 39px; font-size: 10px; }
+  .timeline { margin-top: 0; overflow: hidden; }
+  .timelinehead { flex-wrap: wrap; gap: 6px; }
+  .timelinehead strong { font-size: 9px; }
+  .timelineTools { flex-wrap: wrap; }
+  .timelineTools button { min-height: 34px; padding: 6px 9px; }
+  .track { grid-template-columns: 48px minmax(0,1fr); gap: 5px; }
+  .tracklabel { font-size: 8px; letter-spacing: 0; }
+  .trackarea { height: 42px; touch-action: pan-x; }
+  .clip { height: 31px; top: 5px; padding: 7px 5px; font-size: 9px; }
+  .ruler { margin-left: 53px; }
+  .tools { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding: 2px 1px 8px; margin: 0; scrollbar-width: thin; }
+  .tool { flex: 0 0 70px; min-width: 70px; min-height: 62px; padding: 6px 5px; font-size: 9px; }
+  .tool span { font-size: 18px; }
+  .sidebar { display: flex; flex-direction: column; gap: 8px; }
+  .mediaList { max-height: 170px; }
+  .mediaItem { min-height: 48px; }
+  .thumb { width: 48px; height: 36px; flex: 0 0 auto; }
+  .filename { font-size: 11px; }
+  .hint, .inspector { font-size: 11px; }
+  .inspector label { margin: 9px 0 5px; }
+  .inspector input[type=range] { min-height: 28px; }
+  button, select, input { touch-action: manipulation; }
+  button { min-height: 36px; }
+  .bottomnote { font-size: 9px; text-align: center; }
+}
+@media (max-width: 380px) {
+  .logo { font-size: 10px; }
+  .actions button { padding: 7px; }
+  .transport button { padding: 6px 7px; }
+  .time { display: none; }
+  .track { grid-template-columns: 43px minmax(0,1fr); }
+  .ruler { margin-left: 48px; }
+}
+
+
+/* STAR EDITION 0.7 — compact mobile editor */
+:root{--bg:#17181c;--panel:#202126;--panel2:#202126;--line:#343640;--muted:#92939a;--pink:#ff2d91;--pink2:#ff78b9}
+body{background:#17181c}
+@media(max-width:700px){
+ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#17181c}
+ body{min-width:320px;padding:0}
+ .app{height:100vh;height:100dvh;max-width:none;width:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:grid;grid-template-rows:48px minmax(150px,36dvh) minmax(190px,1fr) 72px;gap:0;overflow:hidden}
+ .top{height:48px;min-height:48px;margin:0;padding:0 9px;position:relative;top:auto;border-bottom:1px solid #343640;background:#17181c;gap:6px}
+ .logo{font-size:12px;letter-spacing:1px}.logo b{font-size:21px}.top .muted{display:none}.actions{gap:4px}.actions button{height:34px;min-height:34px;padding:5px 8px;font-size:10px}#save{font-size:0}#save:after{content:'Сохранить';font-size:10px}
+ .layout{display:contents}.main{display:contents}.main>.panel:first-child{grid-row:2;min-height:0;border:0;border-bottom:1px solid #343640;border-radius:0;padding:6px 8px;display:flex;flex-direction:column;gap:4px;overflow:hidden;background:#17181c;box-shadow:none}
+ .panelhead{font-size:9px;margin:0 2px 3px}.stagewrap{padding:0;border:0;background:transparent;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+ .stage{height:100%;width:auto;max-width:100%;max-height:100%;min-height:0;aspect-ratio:9/16;border-radius:2px;background:#050609}
+ .transport{margin:0;gap:4px;flex-wrap:nowrap;justify-content:center}.transport button{min-height:30px;height:30px;padding:4px 7px;font-size:10px}.transport .time{font-size:9px;min-width:0}.transport .grow{display:none}#ratio{height:30px;min-height:30px;max-width:58px;font-size:10px}
+ .scrub{display:none}.main>.timeline{grid-row:3;position:relative;min-height:0;margin:0;padding:7px 8px;border:0;border-bottom:1px solid #343640;border-radius:0;background:#17181c;box-shadow:none;display:flex;flex-direction:column;overflow:hidden}
+ .timelinehead{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0 0 5px}.timelinehead strong{font-size:9px}.timelineTools{gap:4px;flex-wrap:nowrap}.timelineTools button{height:29px;min-height:29px;padding:3px 7px;font-size:10px}
+ .timelineViewport{position:relative;flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;touch-action:none;overscroll-behavior-x:contain;scrollbar-width:none;background:#17181c}.timelineViewport::-webkit-scrollbar{display:none}.timelineContent{position:relative;min-height:100%;width:max-content;padding-right:50vw}
+ .ruler{height:22px;margin-left:53px;font-size:9px;white-space:nowrap}.tracks{position:relative}.track{grid-template-columns:47px auto;gap:5px;margin:5px 0}.tracklabel{font-size:8px}.trackarea{height:38px;min-width:0;border-radius:5px;touch-action:pan-x}.clip{height:29px;top:4px;padding:6px 5px;font-size:9px}
+ .centerPlayhead{position:absolute;z-index:12;top:42px;bottom:7px;left:50%;width:2px;background:#fff;pointer-events:none;box-shadow:0 0 5px #fff}.centerPlayhead i{position:absolute;top:0;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--pink)}
+ .tools{grid-row:4;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;overflow-x:auto;overflow-y:hidden;gap:5px;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#17181c;border-top:1px solid #343640;scrollbar-width:none;overscroll-behavior-x:contain}.tools::-webkit-scrollbar{display:none}.tool{flex:0 0 64px;min-width:64px;height:58px;min-height:58px;padding:4px;font-size:9px}.tool span{font-size:18px;margin-bottom:1px}
+ .sidebar,.bottomnote{display:none!important}.status{position:absolute;left:8px;bottom:76px;z-index:15;background:#17181c;color:#ff78b9;font-size:9px;pointer-events:none}
+ .inspectorPanel{display:none}.inspectorPanel.open{display:block!important;position:fixed;z-index:40;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom));max-height:42dvh;overflow:auto;background:#202126;border:1px solid #555866;border-radius:12px;box-shadow:0 12px 40px #000b}.mediaList{max-height:30vh}
+}
+@media(max-height:650px) and (max-width:700px){.app{grid-template-rows:43px minmax(125px,32dvh) minmax(170px,1fr) 64px}.tool{height:52px;min-height:52px}.stage{max-height:100%}.transport button{height:27px;min-height:27px}}
+
+/* STAR EDITION 0.8 — VN-inspired single-screen composition */
+@media (max-width:700px) {
+  :root { --bg:#17181c; --panel:#17181c; --panel2:#202126; --line:#343640; --muted:#92939a; --pink:#ff2d91; }
+  html, body { height:100%; min-height:100%; overflow:hidden!important; background:#17181c!important; }
+  body { overscroll-behavior:none; }
+  .app {
+    height:100vh; height:100dvh; width:100%; max-width:none;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    display:grid;
+    grid-template-rows:48px minmax(0,49dvh) minmax(0,1fr) 76px;
+    gap:0; overflow:hidden;
+  }
+  .top {
+    grid-row:1; height:48px; min-height:48px; margin:0; padding:0 10px;
+    border:0; border-bottom:1px solid #25262d; background:#17181c;
+    display:flex; gap:7px; position:relative; z-index:5;
+  }
+  .logo {font-size:12px;letter-spacing:1.2px}
+  .logo b {font-size:22px}
+  .top .muted {display:none}
+  .actions {margin-left:auto;gap:5px}
+  .actions button {height:34px;min-height:34px;padding:4px 8px;font-size:10px;border-radius:8px}
+  #save {font-size:0}
+  #save:after {content:'Сохранить';font-size:10px}
+  .layout {display:contents}
+  .main {display:contents}
+  .main>.panel:first-child {
+    grid-row:2; min-height:0; margin:0; padding:8px 8px 5px;
+    border:0; border-bottom:1px solid #343640; border-radius:0;
+    background:#17181c; box-shadow:none; display:flex; flex-direction:column;
+    gap:5px; overflow:hidden;
+  }
+  .panelhead {font-size:9px; margin:0 3px 3px; flex:0 0 auto}
+  .panelhead span:first-child {display:none}
+  .stagewrap {
+    flex:1; min-height:0; padding:0; border:0; border-radius:0;
+    background:transparent; display:flex; align-items:center; justify-content:center;
+  }
+  .stage {
+    height:100%; width:auto; max-width:100%; max-height:100%;
+    min-height:0; aspect-ratio:9/16; border-radius:0; background:#050609;
+  }
+  .stage video,.stage img {object-fit:contain}
+  .stage .overlay {font-size:clamp(18px,5vw,30px)}
+  .transport {
+    flex:0 0 42px; height:42px; margin:0; padding:0 4px;
+    display:grid; grid-template-columns:1fr 38px 38px 38px 1fr 38px 38px;
+    align-items:center; justify-items:center; gap:3px; flex-wrap:nowrap;
+  }
+  .transport button {height:34px;min-height:34px;padding:4px 6px;font-size:12px}
+  #play {grid-column:4;grid-row:1;width:38px;height:38px;min-height:38px;border-radius:50%;font-size:16px}
+  #toStart {grid-column:2;grid-row:1}
+  #prevFrame {grid-column:3;grid-row:1;font-size:0}
+  #prevFrame:after {content:'◂';font-size:16px}
+  #nextFrame {grid-column:5;grid-row:1;font-size:0}
+  #nextFrame:after {content:'▸';font-size:16px}
+  #clock {grid-column:1;grid-row:1;justify-self:start;font-size:9px;white-space:nowrap}
+  #ratio {grid-column:6;grid-row:1;width:38px;max-width:38px;height:32px;min-height:32px;font-size:0}
+  #ratio:after {content:'▣';font-size:14px}
+  .transport .grow {display:none}
+  .scrub {display:none}
+  .main>.timeline {
+    grid-row:3; position:relative; min-height:0; margin:0; padding:7px 0 5px;
+    border:0; border-bottom:1px solid #343640; border-radius:0;
+    background:#17181c; box-shadow:none; display:flex; flex-direction:column;
+    overflow:hidden;
+  }
+  .timelinehead {flex:0 0 34px; margin:0; padding:0 9px; display:flex; align-items:center; justify-content:flex-end}
+  .timelinehead strong {display:none}
+  .timelineTools {gap:5px}
+  .timelineTools button {height:30px;min-height:30px;padding:3px 9px;font-size:11px}
+  .timelineViewport {
+    position:relative; flex:1; min-height:0; width:100%;
+    overflow-x:auto; overflow-y:hidden; touch-action:pan-x;
+    overscroll-behavior-x:contain; scrollbar-width:none;
+  }
+  .timelineViewport::-webkit-scrollbar {display:none}
+  .timelineContent {position:relative;min-height:100%;width:max-content;padding-right:50vw}
+  .ruler {height:22px;margin-left:53px;font-size:9px}
+  .tracks {position:relative;padding:1px 0 5px}
+  .track {grid-template-columns:48px auto;gap:5px;margin:6px 0}
+  .tracklabel {font-size:8px;letter-spacing:0}
+  .trackarea {height:43px;min-width:0;border-radius:5px;touch-action:pan-x}
+  .clip {height:35px;top:3px;padding:8px 6px;font-size:9px;border-radius:5px}
+  .centerPlayhead {
+    position:absolute; z-index:20; top:40px; bottom:6px; left:50%;
+    width:2px; background:#fff; pointer-events:none; transform:translateX(-1px);
+    box-shadow:0 0 5px #fff;
+  }
+  .centerPlayhead i {
+    position:absolute;top:0;left:-4px;width:0;height:0;
+    border-left:5px solid transparent;border-right:5px solid transparent;
+    border-top:9px solid #ff2d91;
+  }
+  .tools {
+    grid-row:4; height:76px; min-height:76px; margin:0; padding:7px 8px calc(5px + env(safe-area-inset-bottom));
+    display:flex; flex-wrap:nowrap; justify-content:flex-start; align-items:center;
+    gap:3px; overflow-x:auto; overflow-y:hidden; background:#17181c;
+    border:0; overscroll-behavior-x:contain; scrollbar-width:none;
+  }
+  .tools::-webkit-scrollbar {display:none}
+  .tool {flex:0 0 66px;min-width:66px;height:62px;min-height:62px;padding:4px 3px;font-size:9px;background:transparent;border:0;border-radius:4px}
+  .tool span {font-size:21px;color:#fff;margin-bottom:3px}
+  .tool.active {background:#292b32;border:0}
+  .sidebar,.bottomnote {display:none!important}
+  .status {position:absolute;left:8px;bottom:78px;z-index:25;background:#17181c;font-size:9px;pointer-events:none}
+  .inspectorPanel {display:none}
+  .inspectorPanel.open {display:block!important;position:fixed;z-index:50;left:8px;right:8px;bottom:calc(80px + env(safe-area-inset-bottom));max-height:45dvh;overflow:auto;background:#202126;border:1px solid #555866;border-radius:10px;box-shadow:0 12px 40px #000b}
+}
+@media (max-width:380px) {
+  .actions button {padding-left:6px;padding-right:6px}
+  .tool {flex-basis:58px;min-width:58px}
+  .track {grid-template-columns:43px auto}
+}
+@media (max-height:700px) and (max-width:700px) {
+  .app {grid-template-rows:43px minmax(0,45dvh) minmax(0,1fr) 68px}
+  .top {height:43px;min-height:43px}
+  .tool {height:56px;min-height:56px}
+}
+
+</style></head>
+<body><div class="app">
+<header class="top"><div class="logo"><b>★</b>STAR EDITION</div><span class="muted" id="projectTitle">Новый проект</span><div class="actions"><button id="undo">↶</button><button id="redo">↷</button><button id="save">Сохранить</button><button class="primary" id="export">Экспорт</button></div></header>
+<div class="layout"><main class="main">
+<section class="panel"><div class="panelhead"><span>ПРЕДПРОСМОТР</span><span class="muted" id="previewLabel">Перетащи медиа в центр или на таймлайн</span></div>
+<div class="stagewrap"><div class="stage" id="stage"><div class="empty" id="empty">＋<strong>STAR EDITION</strong><small>Перетащи видео, фото или аудио сюда</small></div><video id="video" playsinline></video><img id="image"><div class="overlay" id="overlay"></div></div></div>
+<div class="transport"><button class="primary" id="play">▶</button><button id="toStart">|◀</button><button id="prevFrame">◂ Кадр</button><button id="nextFrame">Кадр ▸</button><span class="time" id="clock">00:00.00 / 00:00.00</span><span class="grow"></span><select id="ratio"><option value="16/9">16:9</option><option value="9/16">9:16</option><option value="1/1">1:1</option></select></div>
+<div class="scrub"><span id="now">00:00.00</span><input id="seek" type="range" min="0" max="1000" value="0" step="1"><span id="end">00:00.00</span></div><div class="status" id="status"></div></section>
+<section class="panel timeline"><div class="timelinehead"><strong>МНОГОДОРОЖЕЧНЫЙ ТАЙМЛАЙН</strong><div class="timelineTools"><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="fitTimeline">Вписать</button><button id="split">✂ Разделить</button></div></div>
+<div class="timelineViewport" id="timelineViewport"><div class="timelineContent" id="timelineContent"><div class="ruler" id="ruler"></div><div class="tracks" id="tracks">
+<div class="track"><div class="tracklabel">ВИДЕО</div><div class="trackarea" id="videoTrack" data-kind="video"></div></div>
+<div class="track"><div class="tracklabel">АУДИО</div><div class="trackarea" id="audioTrack" data-kind="audio"></div></div>
+<div class="track"><div class="tracklabel">ТЕКСТ</div><div class="trackarea" id="textTrack" data-kind="text"></div></div>
+<div class="track"><div class="tracklabel">КАДРЫ ◆</div><div class="trackarea" id="keyTrack" data-kind="keys"></div></div>
+</div></div><div class="centerPlayhead" id="centerPlayhead"><i></i></div></section>
+<div class="tools"><button class="tool active" data-tool="clip"><span>✂</span>Клип</button><button class="tool" id="quickAdd"><span>＋</span>Импорт</button><button class="tool" data-tool="audio"><span>♫</span>Аудио</button><button class="tool" data-tool="text"><span>T</span>Текст</button><button class="tool" data-tool="speed"><span>◷</span>Скорость</button><button class="tool" data-tool="filter"><span>◐</span>Фильтр</button><button class="tool" data-tool="adjust"><span>☼</span>Цвет</button><button class="tool" data-tool="keyframes"><span>◆</span>Ключевые кадры</button><button class="tool" data-tool="transition"><span>◫</span>Переход</button></div>
+</main><aside class="sidebar">
+<section class="panel"><div class="panelhead">МЕДИА <span class="muted" id="mediaCount">0 файлов</span></div><div class="hint">Добавляй несколько файлов. Видео и фото попадут на видеодорожку, звук — на аудиодорожку.</div><button id="addMedia" style="width:100%;margin-top:8px">＋ Добавить файлы</button><input id="fileInput" type="file" multiple accept="video/*,image/*,audio/*" hidden><div class="mediaList" id="mediaList"></div></section>
+<section class="panel inspectorPanel" id="inspectorPanel"><div class="panelhead">ИНСПЕКТОР <span class="badge" id="selectionType">НЕТ ВЫБОРА</span></div><div class="inspector" id="inspector">Выбери клип на таймлайне или инструмент.</div></section>
+</aside></div><div class="bottomnote">STAR EDITION 0.7 · Локальный редактор · Исходные файлы остаются на устройстве</div></div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id), video=$('video'), image=$('image'), stage=$('stage');
+let assets=[], clips=[], audios=[], textLayers=[], selected=null, playhead=0, duration=0, zoom=1, playing=false, raf=0, activeTool='clip', brightness=100,contrast=100,saturation=100,filter='none';
+let undoStack=[],redoStack=[],objectUrls=new Map(),audioElements=[],exporting=false;let timelineDragging=false,timelinePointerX=0,timelineScrollStart=0,timelineMoved=false,timelineRaf=0;
+const uid=()=>Math.random().toString(36).slice(2,10), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const fmt=n=>{n=Math.max(0,n||0);let m=Math.floor(n/60),s=n-m*60;return String(m).padStart(2,'0')+':'+s.toFixed(2).padStart(5,'0')};
+const say=s=>{$('status').textContent=s};
+const asset=id=>assets.find(a=>a.id===id);
+const clipDuration=c=>(c.end-c.start)/(c.speed||1);
+function recalc(){let t=0;clips.forEach(c=>{c.timelineStart=t;c.timelineEnd=t+clipDuration(c);t=c.timelineEnd});duration=t;audios.forEach(a=>{a.timelineEnd=a.start+a.duration});}
+function snapshot(){return JSON.stringify({clips,audios,textLayers,playhead,brightness,contrast,saturation,filter})}
+function history(){undoStack.push(snapshot());if(undoStack.length>40)undoStack.shift();redoStack=[]}
+function restore(s){let d=JSON.parse(s);clips=d.clips;audios=d.audios;textLayers=d.textLayers;playhead=d.playhead||0;brightness=d.brightness;contrast=d.contrast;saturation=d.saturation;filter=d.filter;selected=null;recalc();render();seek(playhead)}
+function undo(){if(!undoStack.length)return;redoStack.push(snapshot());restore(undoStack.pop());say('Отменено')}
+function redo(){if(!redoStack.length)return;undoStack.push(snapshot());restore(redoStack.pop());say('Повторено')}
+function activeClip(){return selected?.kind==='clip'?clips.find(c=>c.id===selected.id):null}
+function activeAudio(){return selected?.kind==='audio'?audios.find(a=>a.id===selected.id):null}
+function total(){recalc();return duration}
+function currentClip(t=playhead){return clips.find(c=>t>=c.timelineStart&&t<c.timelineEnd)||null}
+function localTime(c,t=playhead){return c.start+(t-c.timelineStart)*(c.speed||1)}
+function addAsset(file){let id=uid(),url=URL.createObjectURL(file),type=file.type||'';let a={id,name:file.name,file,url,type,duration:0};assets.push(a);objectUrls.set(id,url);
+if(type.startsWith('audio/')){let el=new Audio();el.src=url;el.onloadedmetadata=()=>{a.duration=el.duration||0;let au={id:uid(),assetId:id,start:0,sourceStart:0,duration:a.duration,volume:1};audios.push(au);render();};el.onerror=()=>say('Не удалось прочитать аудио '+file.name)}
+else if(type.startsWith('video/')){let el=document.createElement('video');el.preload='metadata';el.src=url;el.onloadedmetadata=()=>{a.duration=el.duration||5;clips.push(newClip(a));recalc();render();if(clips.length===1)seek(0)};el.onerror=()=>say('Формат видео не поддерживается браузером: '+file.name)}
+else if(type.startsWith('image/')){a.duration=5;clips.push(newClip(a));recalc();render();if(clips.length===1)seek(0)}
+else say('Неподдерживаемый тип файла: '+file.name);
+}
+function newClip(a){return {id:uid(),assetId:a.id,start:0,end:a.duration||5,speed:1,volume:1,scale:1,x:0,y:0,opacity:1,fit:'contain',keyframes:[],filter:'none',brightness:100,contrast:100,saturation:100}}
+function addFiles(files){[...files].forEach(addAsset)}
+function renderMedia(){ $('mediaCount').textContent=assets.length+' файлов';$('mediaList').innerHTML='';assets.forEach(a=>{let d=document.createElement('div');d.className='mediaItem'+(selected?.id===a.id?' selected':'');d.innerHTML=`<div class="thumb">${a.type.startsWith('audio/')?'♫':a.type.startsWith('video/')?'▶':'▧'}</div><div class="filename"></div>`;d.querySelector('.filename').textContent=a.name;d.draggable=true;d.ondragstart=e=>e.dataTransfer.setData('asset',a.id);d.onclick=()=>{selected={kind:'asset',id:a.id};showInspector()};$('mediaList').append(d)})}
+function timelineScale(){return Math.max(24,65*zoom)}
+function renderTracks(){recalc();let px=timelineScale(),totalW=Math.max(500,duration*px+1);['videoTrack','audioTrack','textTrack','keyTrack'].forEach(id=>{$(id).style.width=totalW+'px';$(id).style.minWidth=totalW+'px'});$('ruler').style.width=(totalW+53)+'px';$('timelineContent').style.width=(totalW+53)+'px';
+function draw(id,arr,kind){let el=$(id);el.innerHTML='';arr.forEach(obj=>{let d=document.createElement('div');d.className='clip '+(kind==='audio'?'audio':kind==='text'?'text':'')+((selected?.id===obj.id)?' selected':'');let start=kind==='video'?obj.timelineStart:obj.start,end=kind==='video'?obj.timelineEnd:kind==='audio'?obj.start+obj.duration:obj.to;d.style.left=(start*px)+'px';d.style.width=Math.max(8,(end-start)*px-3)+'px';d.textContent=kind==='video'?(asset(obj.assetId)?.name||'Видео'):kind==='audio'?(asset(obj.assetId)?.name||'Аудио'):obj.text;d.onclick=()=>{selected={kind:kind==='video'?'clip':kind,id:obj.id};showInspector();if(window.matchMedia('(max-width:700px)').matches)$('inspectorPanel')?.classList.add('open');renderTracks();if(kind==='video')seek(Math.max(0,start))};d.draggable=true;d.ondragstart=e=>e.dataTransfer.setData('move',JSON.stringify({kind,id:obj.id}));d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();let data=e.dataTransfer.getData('move');if(data){let m=JSON.parse(data);if(m.kind==='video'&&kind==='video'){history();let c=clips.find(x=>x.id===m.id),target=clips.findIndex(x=>x.id===obj.id);clips.splice(clips.indexOf(c),1);clips.splice(target,0,c);recalc();render()} }else{let aid=e.dataTransfer.getData('asset'),a=asset(aid);if(a&&kind==='video'&&!a.type.startsWith('audio/')){history();clips.push(newClip(a));recalc();render()}if(a&&kind==='audio'&&a.type.startsWith('audio/')){history();audios.push({id:uid(),assetId:aid,start:playhead,sourceStart:0,duration:a.duration||5,volume:1});render()}}};el.append(d)})}
+draw('videoTrack',clips,'video');draw('audioTrack',audios,'audio');draw('textTrack',textLayers,'text');
+let keys=$('keyTrack');keys.innerHTML='';let c=activeClip();if(c)(c.keyframes||[]).forEach((k,i)=>{let d=document.createElement('div');d.className='keydiamond';d.style.left=((c.timelineStart+k.t/(c.speed||1))*px)+'px';d.title='Ключевой кадр '+fmt(k.t);d.onclick=()=>seek(c.timelineStart+k.t/(c.speed||1));keys.append(d)});
+let max=Math.max(5,duration),r=$('ruler');r.innerHTML='';for(let t=0;t<=max;t+=Math.max(1,Math.ceil(max/8))){let s=document.createElement('span');s.style.left=(t*px)+'px';s.textContent=fmt(t);r.append(s)}
+}
+function render(){renderMedia();renderTracks();updateClock();showInspector()}
+function updateClock(){let t=total();$('clock').textContent=fmt(playhead)+' / '+fmt(t);$('now').textContent=fmt(playhead);$('end').textContent=fmt(t);$('seek').max=Math.max(1,Math.round(t*100));$('seek').value=Math.round(playhead*100);syncTimelineScroll()}
+function interpolate(c,t){let ks=(c.keyframes||[]).slice().sort((a,b)=>a.t-b.t);if(!ks.length)return {scale:c.scale,x:c.x,y:c.y,opacity:c.opacity};if(t<=ks[0].t)return ks[0];if(t>=ks.at(-1).t)return ks.at(-1);let i=0;while(i<ks.length-1&&t>ks[i+1].t)i++;let a=ks[i],b=ks[i+1],p=clamp((t-a.t)/(b.t-a.t),0,1);if(a.ease==='ease')p=p*p*(3-2*p);let mix=k=>a[k]+(b[k]-a[k])*p;return {scale:mix('scale'),x:mix('x'),y:mix('y'),opacity:mix('opacity')}}
+function applyPreview(c,t){let a=asset(c.assetId);if(!a)return;let local=localTime(c,t);let style=interpolate(c,local-c.start);let f=`brightness(${c.brightness??100}%) contrast(${c.contrast??100}%) saturate(${c.saturation??100}%) ${c.filter||'none'}`;
+let el=a.type.startsWith('video/')?video:image;if(el.src!==a.url){video.pause();video.style.display='none';image.style.display='none';el.src=a.url;if(el===video){video.onloadedmetadata=()=>{video.currentTime=clamp(local,0,video.duration||local);video.playbackRate=c.speed||1;};}else image.onload=()=>{}}
+$('empty').style.display='none';el.style.display='block';el.style.objectFit=c.fit||'contain';el.style.filter=f;el.style.transform=`translate(${style.x}%,${style.y}%) scale(${style.scale})`;el.style.opacity=style.opacity;
+if(el===video&&Math.abs(video.currentTime-local)>.18&&!playing){try{video.currentTime=clamp(local,0,video.duration||local)}catch{}}
+$('previewLabel').textContent=a.name;
+}
+function renderOverlay(){let t=textLayers.filter(x=>playhead>=x.from&&playhead<=x.to).at(-1);$('overlay').textContent=t?.text||'';$('overlay').style.color=t?.color||'white';$('overlay').style.fontSize=(t?.size||34)+'px'}
+function syncTimelineScroll(){let vp=$('timelineViewport');if(!vp)return;let target=Math.max(0,playhead*timelineScale()-vp.clientWidth/2);if(Math.abs(vp.scrollLeft-target)>2)vp.scrollLeft=target;}
+function seek(t){playhead=clamp(t,0,total());let c=currentClip();if(c){applyPreview(c,playhead);if(playing&&video.src===asset(c.assetId)?.url)video.play().catch(()=>{})}else{video.pause();video.style.display='none';image.style.display='none';$('empty').style.display='block';$('previewLabel').textContent='Пустой участок таймлайна'}renderOverlay();updateClock();renderTracks();syncTimelineScroll()}
+function tick(){if(!playing)return;let c=currentClip();if(!c){playing=false;$('play').textContent='▶';return}if(asset(c.assetId)?.type.startsWith('video/')&&video.src===asset(c.assetId).url){playhead=c.timelineStart+(video.currentTime-c.start)/(c.speed||1)}else playhead+=1/30;if(playhead>=c.timelineEnd){let next=clips.find(x=>Math.abs(x.timelineStart-c.timelineEnd)<.01);if(next){playhead=next.timelineStart;applyPreview(next,playhead);if(asset(next.assetId)?.type.startsWith('video/')){video.currentTime=next.start;video.playbackRate=next.speed;video.play().catch(()=>{})}}else{playing=false;$('play').textContent='▶';playhead=duration}}renderOverlay();updateClock();renderTracks();raf=requestAnimationFrame(tick)}
+async function togglePlay(){if(playing){playing=false;video.pause();cancelAnimationFrame(raf);$('play').textContent='▶';return}if(!clips.length)return say('Сначала добавь видео или фото');if(playhead>=duration)seek(0);playing=true;$('play').textContent='Ⅱ';let c=currentClip();if(c){applyPreview(c,playhead);if(asset(c.assetId)?.type.startsWith('video/')){video.currentTime=localTime(c,playhead);video.playbackRate=c.speed||1;await video.play().catch(()=>{})}}raf=requestAnimationFrame(tick)}
+function showInspector(){let p=$('inspector'),c=activeClip(),a=activeAudio();$('selectionType').textContent=c?'ВИДЕОКЛИП':a?'АУДИО':selected?.kind==='text'?'ТЕКСТ':'НЕТ ВЫБОРА';if(activeTool==='keyframes'&&c){let t=localTime(c,playhead)-c.start,k=interpolate(c,t);p.innerHTML=`<b>Ключевые кадры ◆</b><div class="hint">Поставь курсор, измени параметры и добавь ромбик. Значения между ромбиками интерполируются.</div><label>Масштаб <span id="sv">${k.scale.toFixed(2)}×</span></label><input id="ks" type="range" min=".25" max="3" step=".05" value="${k.scale}"><label>Позиция X <span id="xv">${k.x}%</span></label><input id="kx" type="range" min="-50" max="50" value="${k.x}"><label>Позиция Y <span id="yv">${k.y}%</span></label><input id="ky" type="range" min="-50" max="50" value="${k.y}"><label>Непрозрачность <span id="ov">${Math.round(k.opacity*100)}%</span></label><input id="ko" type="range" min="0" max="100" value="${k.opacity*100}"><label>Интерполяция</label><select id="ease"><option value="linear">Линейная</option><option value="ease">Плавная</option></select><button class="primary" id="addKey" style="width:100%;margin-top:9px">◆ Добавить / обновить ромбик</button><div class="keylist">${c.keyframes.map((x,i)=>`<button class="keychip" data-key="${i}">◆ ${fmt(x.t)}</button>`).join('')}</div><button id="delKeys">Удалить ключевые кадры</button>`;
+[['ks','sv',v=>v+'×'],['kx','xv',v=>v+'%'],['ky','yv',v=>v+'%'],['ko','ov',v=>v+'%']].forEach(([id,out,fn])=>$(id).oninput=e=>$(out).textContent=fn(e.target.value));
+$('addKey').onclick=()=>{history();let t=localTime(c,playhead)-c.start,obj={t,scale:+$('ks').value,x:+$('kx').value,y:+$('ky').value,opacity:+$('ko').value/100,ease:$('ease').value};let i=c.keyframes.findIndex(x=>Math.abs(x.t-t)<.03);if(i>=0)c.keyframes[i]=obj;else c.keyframes.push(obj);c.keyframes.sort((a,b)=>a.t-b.t);render();say('Ключевой кадр добавлен')};
+p.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>seek(c.timelineStart+c.keyframes[+b.dataset.key].t/(c.speed||1)));
+$('delKeys').onclick=()=>{history();c.keyframes=[];render();say('Ключевые кадры удалены')};return}
+if(c){p.innerHTML=`<b>${asset(c.assetId)?.name||'Клип'}</b><label>Начало исходника, сек.</label><input id="trimStart" type="number" min="0" step=".01" value="${c.start}"><label>Конец исходника, сек.</label><input id="trimEnd" type="number" min="${c.start+.05}" step=".01" value="${c.end}"><div class="row"><button id="applyTrim">Применить обрезку</button><button id="duplicate">Дублировать</button></div><label>Скорость: ${c.speed}×</label><input id="speed" type="range" min=".25" max="4" step=".05" value="${c.speed}"><label>Громкость: ${Math.round(c.volume*100)}%</label><input id="clipVol" type="range" min="0" max="100" value="${c.volume*100}"><label>Масштаб кадра</label><select id="fit"><option value="contain">Вписать</option><option value="cover">Заполнить</option></select><div class="row" style="margin-top:9px"><button id="deleteClip">Удалить</button><button id="keyTool">◆ Кадры</button></div>`;
+$('fit').value=c.fit||'contain';$('applyTrim').onclick=()=>{let s=+$('trimStart').value,e=+$('trimEnd').value;if(!(e>s)||s<0||e>(asset(c.assetId).duration||e))return say('Проверь границы обрезки');history();c.start=s;c.end=e;recalc();render();say('Обрезка применена')};$('speed').onchange=e=>{history();c.speed=+e.target.value;recalc();render()};$('clipVol').oninput=e=>{c.volume=+e.target.value/100};$('fit').onchange=e=>{c.fit=e.target.value;seek(playhead)};$('deleteClip').onclick=()=>{history();clips=clips.filter(x=>x.id!==c.id);selected=null;recalc();render();seek(playhead)};$('duplicate').onclick=()=>{history();let cp=JSON.parse(JSON.stringify(c));cp.id=uid();clips.splice(clips.indexOf(c)+1,0,cp);recalc();render()};$('keyTool').onclick=()=>{activeTool='keyframes';document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.dataset.tool==='keyframes'));showInspector()};return}
+if(a){p.innerHTML=`<b>${asset(a.assetId)?.name||'Аудио'}</b><label>Позиция на таймлайне</label><input id="audioStart" type="number" min="0" step=".1" value="${a.start}"><label>Громкость ${Math.round(a.volume*100)}%</label><input id="audioVol" type="range" min="0" max="150" value="${a.volume*100}"><label>Длительность, сек.</label><input id="audioDur" type="number" min=".1" step=".1" value="${a.duration}"><button id="audioDelete">Удалить аудио</button>`;$('audioStart').onchange=e=>{history();a.start=Math.max(0,+e.target.value);renderTracks()};$('audioVol').oninput=e=>a.volume=+e.target.value/100;$('audioDur').onchange=e=>{history();a.duration=Math.max(.1,+e.target.value);renderTracks()};$('audioDelete').onclick=()=>{history();audios=audios.filter(x=>x.id!==a.id);selected=null;render()};return}
+if(activeTool==='text'){p.innerHTML=`<b>Текстовый слой</b><label>Текст</label><textarea id="newText" rows="3" placeholder="Напиши текст"></textarea><div class="row"><div><label>Начало</label><input id="textFrom" type="number" min="0" step=".1" value="${playhead}"></div><div><label>Конец</label><input id="textTo" type="number" min="0" step=".1" value="${Math.max(playhead+2,duration)}"></div></div><label>Размер</label><input id="textSize" type="range" min="12" max="90" value="34"><label>Цвет</label><input id="textColor" type="color" value="#ffffff"><button class="primary" id="createText" style="width:100%;margin-top:8px">＋ Добавить текст</button>`;$('createText').onclick=()=>{let txt=$('newText').value.trim();if(!txt)return say('Введи текст');history();let o={id:uid(),text:txt,from:+$('textFrom').value,to:+$('textTo').value,size:+$('textSize').value,color:$('textColor').value};textLayers.push(o);selected={kind:'text',id:o.id};render();say('Текст добавлен')};return}
+if(activeTool==='filter'||activeTool==='adjust'){p.innerHTML=`<b>${activeTool==='filter'?'Фильтры':'Цветокоррекция'}</b><label>Фильтр</label><select id="filter"><option value="none">Оригинал</option><option value="grayscale(1)">Чёрно-белый</option><option value="sepia(.7)">Сепия</option><option value="saturate(1.7)">Насыщенный</option><option value="contrast(1.25)">Контраст</option></select><label>Яркость ${brightness}%</label><input id="bright" type="range" min="40" max="180" value="${brightness}"><label>Контраст ${contrast}%</label><input id="cont" type="range" min="40" max="180" value="${contrast}"><label>Насыщенность ${saturation}%</label><input id="sat" type="range" min="0" max="200" value="${saturation}">`;
+$('filter').value=filter;$('filter').onchange=e=>{filter=e.target.value;seek(playhead)};[['bright','brightness'],['cont','contrast'],['sat','saturation']].forEach(([id,key])=>$(id).oninput=e=>{window[key]=+e.target.value;seek(playhead)});return}
+if(activeTool==='audio'){p.innerHTML='<b>Аудио</b><p class="hint">Добавь аудиофайл через «Добавить файлы» или перетащи его на дорожку АУДИО. Выбери дорожку для изменения громкости и позиции.</p>';return}
+if(activeTool==='speed'){p.innerHTML='<b>Скорость клипа</b><p class="hint">Выбери видеоклип на таймлайне, чтобы изменить скорость воспроизведения.</p>';return}
+if(activeTool==='transition'){p.innerHTML='<b>Переходы</b><p class="hint">Автоматические переходы между клипами пока не подключены. Разрезание и последовательное расположение клипов работают.</p>';return}
+if(selected?.kind==='text'){let x=textLayers.find(z=>z.id===selected.id);if(x){p.innerHTML=`<b>Текстовый слой</b><textarea id="editText">${x.text}</textarea><label>Размер</label><input id="editSize" type="range" min="12" max="90" value="${x.size}"><label>Цвет</label><input id="editColor" type="color" value="${x.color}"><button id="removeText">Удалить</button>`;$('editText').onchange=e=>{history();x.text=e.target.value;renderOverlay();renderTracks()};$('editSize').oninput=e=>{x.size=+e.target.value;renderOverlay()};$('editColor').oninput=e=>{x.color=e.target.value;renderOverlay()};$('removeText').onclick=()=>{history();textLayers=textLayers.filter(z=>z.id!==x.id);selected=null;render()};return}}
+p.innerHTML='<span class="hint">Выбери клип, аудио или инструмент. Двойной щелчок по дорожке выбирает объект.</span>'}
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{if(b.id==='quickAdd')return $('fileInput').click();activeTool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x===b));showInspector();$('inspectorPanel')?.classList.add('open')});
+$('addMedia').onclick=()=>$('fileInput').click();$('inspectorPanel')?.querySelector('.panelhead')?.insertAdjacentHTML('beforeend','<button id="closeInspector" style="padding:3px 8px">✕</button>');$('closeInspector')?.addEventListener('click',()=>$('inspectorPanel').classList.remove('open'));$('fileInput').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+['dragenter','dragover'].forEach(ev=>stage.addEventListener(ev,e=>{e.preventDefault();stage.style.outline='2px dashed var(--pink)'}));['dragleave','drop'].forEach(ev=>stage.addEventListener(ev,e=>{e.preventDefault();stage.style.outline='none'}));stage.addEventListener('drop',e=>{let files=[...e.dataTransfer.files];if(files.length)addFiles(files);else{let id=e.dataTransfer.getData('asset'),a=asset(id);if(a){if(a.type.startsWith('audio/'))audios.push({id:uid(),assetId:id,start:playhead,sourceStart:0,duration:a.duration||5,volume:1});else clips.push(newClip(a));recalc();render()}}});
+document.querySelectorAll('.trackarea').forEach(el=>{el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drop')});el.addEventListener('dragleave',()=>el.classList.remove('drop'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('drop');let id=e.dataTransfer.getData('asset'),a=asset(id);if(!a)return;if(el.dataset.kind==='audio'&&a.type.startsWith('audio/')){history();audios.push({id:uid(),assetId:id,start:playhead,sourceStart:0,duration:a.duration||5,volume:1});render()}if(el.dataset.kind==='video'&&!a.type.startsWith('audio/')){history();clips.push(newClip(a));recalc();render()}})});
+$('seek').oninput=e=>{playing=false;video.pause();$('play').textContent='▶';seek(+e.target.value/100)};
+$('play').onclick=togglePlay;$('toStart').onclick=()=>seek(0);$('prevFrame').onclick=()=>seek(playhead-1/30);$('nextFrame').onclick=()=>seek(playhead+1/30);
+$('split').onclick=()=>{let c=currentClip();if(!c)return say('Плейхед должен находиться внутри видеоклипа');const fps=30,frame=1/fps;let src=localTime(c,playhead);src=Math.round(src*fps)/fps;const leftLen=src-c.start,rightLen=c.end-src;if(leftLen<frame||rightLen<frame)return say('Нельзя разделить у самого края клипа');const idx=clips.findIndex(x=>x.id===c.id);if(idx<0)return;history();const oldStart=c.start,oldKeys=JSON.parse(JSON.stringify(c.keyframes||[]));const splitOffset=src-oldStart;const right={...JSON.parse(JSON.stringify(c)),id:uid(),start:src,keyframes:oldKeys.filter(k=>k.t>=splitOffset-1e-6).map(k=>({...k,t:Math.max(0,k.t-splitOffset)}))};c.end=src;c.keyframes=oldKeys.filter(k=>k.t<splitOffset-1e-6);clips.splice(idx+1,0,right);recalc();playhead=c.timelineEnd;render();seek(playhead);selected={kind:'clip',id:right.id};showInspector();say('Клип разделён по ближайшему кадру · 30 FPS')};
+$('zoomIn').onclick=()=>{zoom=clamp(zoom*1.25,.25,8);renderTracks();syncTimelineScroll()};$('zoomOut').onclick=()=>{zoom=clamp(zoom/1.25,.25,8);renderTracks();syncTimelineScroll()};$('fitTimeline').onclick=()=>{zoom=clamp(300/Math.max(10,duration*65),.25,8);renderTracks();syncTimelineScroll()};
+// Centered playhead: drag the timeline content beneath a fixed screen marker.
+const timelineViewport=$('timelineViewport');
+if(timelineViewport){
+ timelineViewport.addEventListener('pointerdown',e=>{timelineDragging=true;timelineMoved=false;timelinePointerX=e.clientX;timelineScrollStart=timelineViewport.scrollLeft;timelineViewport.setPointerCapture?.(e.pointerId);});
+ timelineViewport.addEventListener('pointermove',e=>{if(!timelineDragging)return;const dx=e.clientX-timelinePointerX;if(Math.abs(dx)>3)timelineMoved=true;timelineViewport.scrollLeft=timelineScrollStart-dx;const t=(timelineViewport.scrollLeft+timelineViewport.clientWidth/2)/timelineScale();playhead=clamp(t,0,total());if(!timelineRaf)timelineRaf=requestAnimationFrame(()=>{timelineRaf=0;let c=currentClip();if(c)applyPreview(c,playhead);else{video.pause();video.style.display='none';image.style.display='none';$('empty').style.display='block'}renderOverlay();updateClock()});});
+ const finish=()=>{if(!timelineDragging)return;timelineDragging=false;const t=(timelineViewport.scrollLeft+timelineViewport.clientWidth/2)/timelineScale();seek(t);};
+ timelineViewport.addEventListener('pointerup',finish);timelineViewport.addEventListener('pointercancel',finish);
+ timelineViewport.addEventListener('scroll',()=>{if(timelineDragging)return;const t=(timelineViewport.scrollLeft+timelineViewport.clientWidth/2)/timelineScale();playhead=clamp(t,0,total());renderOverlay();updateClock();let c=currentClip();if(c)applyPreview(c,playhead)},{passive:true});
+}
+$('quickAdd')?.addEventListener('click',()=>$('fileInput').click());
+$('ratio').onchange=e=>stage.style.aspectRatio=e.target.value;
+$('undo').onclick=undo;$('redo').onclick=redo;
+$('save').onclick=()=>{let project={version:'0.7',title:$('projectTitle').textContent,assets:assets.map(a=>({id:a.id,name:a.name,type:a.type,duration:a.duration})),clips,audios,textLayers,brightness,contrast,saturation,filter};let blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='STAR_EDITION_project.json';a.click();URL.revokeObjectURL(url);say('Файл проекта сохранён. Для повторного открытия исходные медиа нужно импортировать снова.')};
+async function exportProject(){if(exporting)return;if(!clips.length)return say('Добавь видео или фото перед экспортом');if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return say('Экспорт недоступен в этом браузере. Попробуй Chrome или Edge на компьютере.');exporting=true;$('export').disabled=true;say('Экспорт WebM 720p / 30 FPS…');let canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;let ctx=canvas.getContext('2d'),stream=canvas.captureStream(30),rec,chunks=[];let audioCtx=null,dest=null,players=[];
+try{if(audios.length){audioCtx=new(window.AudioContext||window.webkitAudioContext)();dest=audioCtx.createMediaStreamDestination();for(let au of audios){let a=asset(au.assetId);if(!a)continue;let el=new Audio(a.url);el.loop=false;let src=audioCtx.createMediaElementSource(el),gain=audioCtx.createGain();gain.gain.value=au.volume;src.connect(gain).connect(dest);players.push({el,au})}dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}
+let mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));rec=new MediaRecorder(stream,mime?{mimeType:mime}:{});rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};let stopped=new Promise(r=>rec.onstop=r);rec.start(200);
+for(let au of players){au.el.currentTime=au.au.sourceStart||0;await au.el.play().catch(()=>{})}
+for(let c of clips){let a=asset(c.assetId);if(!a)continue;let src;if(a.type.startsWith('video/')){src=document.createElement('video');src.src=a.url;src.muted=true;src.playsInline=true;await new Promise((res,rej)=>{src.onloadedmetadata=res;src.onerror=rej});src.currentTime=c.start;src.playbackRate=c.speed;await src.play().catch(()=>{})}else{src=new Image();src.src=a.url;await new Promise((res,rej)=>{src.onload=res;src.onerror=rej})}
+let dur=clipDuration(c),started=performance.now();while((performance.now()-started)/1000<dur){let t=(performance.now()-started)/1000,local=c.start+t*c.speed;ctx.fillStyle='#000';ctx.fillRect(0,0,1280,720);let k=interpolate(c,local-c.start),sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;if(sw&&sh){let sc=(c.fit==='cover'?Math.max(1280/sw,720/sh):Math.min(1280/sw,720/sh))*k.scale,w=sw*sc,h=sh*sc;ctx.save();ctx.globalAlpha=k.opacity;ctx.filter=`brightness(${c.brightness??brightness}%) contrast(${c.contrast??contrast}%) saturate(${c.saturation??saturation}%) ${c.filter||filter}`;ctx.translate(640+k.x*12.8,360+k.y*7.2);ctx.drawImage(src,-w/2,-h/2,w,h);ctx.restore()}ctx.filter='none';let gt=c.timelineStart+t,tx=textLayers.filter(x=>gt>=x.from&&gt<=x.to).at(-1);if(tx){ctx.font=`bold ${tx.size*1.5}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.fillStyle=tx.color;ctx.strokeText(tx.text,640,360);ctx.fillText(tx.text,640,360)}await new Promise(r=>setTimeout(r,33));if(src.tagName==='VIDEO'&&src.currentTime>=c.end)break}if(src.tagName==='VIDEO')src.pause()}
+rec.stop();await stopped;players.forEach(p=>p.el.pause());let blob=new Blob(chunks,{type:rec.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='STAR_EDITION_export.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);say('Экспорт завершён: STAR_EDITION_export.webm · 720p · 30 FPS')}
+catch(e){console.error(e);say('Ошибка экспорта: '+e.message)}finally{exporting=false;$('export').disabled=false;if(audioCtx)audioCtx.close().catch(()=>{})}}
+$('export').onclick=exportProject;
+window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();togglePlay()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('save').click()}if(e.key==='Delete'&&activeClip()){$('deleteClip')?.click()}});
+if(window.matchMedia('(max-width: 600px)').matches){$('ratio').value='9/16';stage.style.aspectRatio='9 / 16'}
+recalc();render();seek(0);syncTimelineScroll();
+})();
+</script></body></html>
